@@ -147,7 +147,7 @@ export const projects = [
   },
   {
     name: 'EXIF Copy Tool', slug: 'exif-copy-tool', image: 'ogp.png',
-    description: '写真を右クリックして、撮影情報（EXIF）を用途に合った形式でコピーできるWindows用ツールです。',
+    description: '写真を右クリックして、撮影情報（EXIF）を用途に合った形式でコピーできるWindows・macOS用ツールです。',
     links: [
       ['配布ページを見る', '/exif-copy-tool/'],
       ['リリース', 'https://github.com/gumigumih/exif-copy-tool/releases/latest'],
