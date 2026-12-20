@@ -2,6 +2,7 @@
 import '../styles/tailwind.css'
 import SiteHead from '../components/SiteHead.astro'
 import SiteHeader from '../components/SiteHeader.astro'
+import WorkInquiryCta from '../components/WorkInquiryCta.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import SubpageStyles from '../components/SubpageStyles.astro'
 ---
@@ -14,9 +15,9 @@ import SubpageStyles from '../components/SubpageStyles.astro'
     canonicalPath="/terms"
   />
 </head>
-<body class="subpage bg-white font-sans text-[#162235]">
+<body class="mono subpage bg-white font-sans text-[#162235]">
   <SubpageStyles />
-  <SiteHeader />
+  <SiteHeader profile baseUrl="/" />
   <main class="page-main pb-16 pt-24 max-md:pb-10">
     <section class="page-section relative z-10 px-4 py-20 md:px-8">
       <div class="page-intro mx-auto max-w-6xl border-b border-[#bdc7d2] pb-10">
@@ -78,7 +79,7 @@ import SubpageStyles from '../components/SubpageStyles.astro'
       </div>
     </section>
   </main>
-  <div class="mx-auto max-w-5xl px-6 pb-10"><a class="page-link back-link mt-7 inline-block border-b border-[#bdc7d2] py-3 text-[13px]" href="/">← ホームに戻る</a></div>
+  <WorkInquiryCta />
   <SiteFooter />
 </body>
 </html>

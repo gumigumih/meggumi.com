@@ -1,0 +1,366 @@
+---
+import '../styles/tailwind.css'
+import SiteHead from './SiteHead.astro'
+import SiteHeader from './SiteHeader.astro'
+import SiteFooter from './SiteFooter.astro'
+import ContactForm from './ContactForm.astro'
+
+import { pages, profilePages } from '../data/navigation'
+import NowLinks from './NowLinks.astro'
+import PortfolioVisual from './PortfolioVisual.astro'
+
+import { fullName, profileName, profileTitle, introduction, expertise, work, services, timeline, publicProfile } from '../data/profile'
+
+const prompt = `以下の公開プロフィールをもとに、${fullName}さんの専門性を具体的な実績とともに紹介してください。私の相談内容が不明な場合は、まず目的を質問してください。そのうえで、依頼できそうなことと事前に確認すべきことを分けてください。
+
+${publicProfile}`
+
+const consultations = [
+  ['このアイデア、今の技術で実現できますか？', '目的と制約を伺い、実現方法の候補と、判断するために先に試すべきことを整理します。'],
+  ['候補の技術をどう比較すればいいですか？', '費用、性能、保守のしやすさなどから比較の軸を決め、必要に応じて検証し、推奨案と理由を資料にまとめます。'],
+  ['AIで日々の業務を効率化したいのですが、何から始めればいいですか？', '時間のかかる作業や繰り返し行う手順を伺い、自動化に向いている作業と人の判断が必要な部分を整理します。そのうえで、最初に試すとよい活用方法をご提案します。'],
+  ['AIエージェントをもっと使いこなすには、どうすればいいですか？', '今の使い方やお困りの点を伺い、よく使う手順をスキルにまとめる方法、定期実行の設定、外部サービスとの連携についてアドバイスします。'],
+  ['AIキャラクターのセリフに合わせて、声の調子や表情、動きを変えられますか？', 'たとえば、驚いたときに声の調子を変え、目を見開いて一歩引く。こうした反応をどう実現するか、音声生成ツールやLive2D・3Dモデルでできることを踏まえて、セリフの生成から動きのタイミングまで一緒に考えます。'],
+  ['この設計で開発を進めて大丈夫ですか？', '仕様書や構成図を確認し、見落としやすいリスクと改善点を優先度付きでお伝えします。'],
+]
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <SiteHead title={profileTitle} canonicalPath="/"
+      description="ソフトウェア開発、AI活用、技術調査・設計支援。開発とマネジメントの経験を活かし、技術的な意思決定を支援します。" />
+  </head>
+  <body id="top" class="mono">
+    <SiteHeader profile />
+    <main>
+      <div class="hero">
+        <div class="intro">
+          <small>01　/　ENGINEER’S PROFILE</small>
+          <h1>{fullName}</h1>
+          <div class="role">Software Engineer</div>
+          <p class="lead">WebサービスやAIプロダクトの開発に携わっています。</p>
+          <a class="exploring" href="#now">
+            <strong>Currently exploring ↓</strong>
+            AI Agents / Automation / <span>Developer Productivity</span>
+          </a>
+          <div class="actions">
+            <a class="cta" href="#contact">仕事を相談する　↗</a>
+            <a class="under" href="#profile">経歴・実績を見る　↓</a>
+          </div>
+        </div>
+        <figure>
+          <div class="hero-photo">
+            <img src="/assets/images/hero-vertex-daylight.jpg" width="1536" height="1024" alt="" fetchpriority="high" />
+          </div>
+          <figcaption>FIG. 01　/　PYTHON × VERTEX AI</figcaption>
+        </figure>
+      </div>
+      <nav class="guide" aria-label="このページの目次">
+        {profilePages.map(page => <a href={'#' + page.anchor}>{page.label} ↓</a>)}
+      </nav>
+      <section id={pages.profile.anchor}>
+        <h2 id="about-me">{pages.profile.label}<span>{pages.profile.title}</span></h2>
+        <div>
+          <img src="/assets/images/profile.jpg" alt="" width="96" height="96" />
+          <h3>{profileName}</h3>
+          <p>{introduction}</p>
+          <p>フリーランスとして、AIを使ったサービスの開発や技術ディレクションに携わっています。技術選定では、費用や開発体制に加えて、公開後に誰がどう運用するかも考えます。</p>
+        </div>
+        <div class="fields wide" id="expertise">
+          {expertise.map(({name,path,text}) => (
+            <article>
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d={path} /></svg>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+        <div class="profile-more"><a class="under" href={pages.profile.path}>{pages.profile.label}を詳しく見る →</a></div>
+      </section>
+      <section id={pages.now.anchor}>
+        <h2>{pages.now.label}<span>{pages.now.title}</span></h2>
+        <div>
+          <p id="insights">AIを取り入れて仕事の進め方がどう変わったか、個人開発でどんな工夫をしたか。試してみてわかったことを記事にしています。</p>
+          <NowLinks />
+          <a class="under story-link" href={pages.now.path}>{pages.now.label}を詳しく見る →</a>
+        </div>
+      </section>
+      <section id={pages.works.anchor} class="wide">
+        <h2>{pages.works.label}<span>{pages.works.title}</span></h2>
+        <div class="cases">
+          {work.map(item => (
+            <article>
+              <PortfolioVisual kind={item.visual} />
+              <div>
+                <div class="credit"><span>{item.affiliation}</span> <span>{item.role}</span></div>
+                <h3>{item.name}</h3>
+                <p>{item.focus}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <a class="under story-link" href={pages.works.path}>{pages.works.label}を詳しく見る →</a>
+      </section>
+      <section id={pages.timeline.anchor}>
+        <h2>{pages.timeline.label}<span>{pages.timeline.title}</span></h2>
+        <div>
+          <ol>
+          {timeline.map(([period, title]) => (
+            <li><div class="need">{period}</div><h3>{title}</h3></li>
+          ))}
+          </ol>
+          <a class="under story-link" href={pages.timeline.path}>{pages.timeline.label}を詳しく見る →</a>
+        </div>
+      </section>
+      <section id="ask-ai">
+        <h2>ASK YOUR AI<span>AIと相談内容を整理する</span></h2>
+        <div>
+          <h3>{fullName}にどんな仕事を相談できる？</h3>
+          <p>質問文と公開プロフィールをコピーして、普段お使いのAIに貼り付けてください。入力済みのお問い合わせ内容は含まれません。</p>
+          <details>
+            <summary>コピーする内容を見る</summary>
+            <textarea readonly aria-label="質問文と公開プロフィール" rows="8">{prompt}</textarea>
+          </details>
+          <button class="cta" id="copy-profile" type="button">質問文とプロフィールをコピー</button>
+          <div role="status" id="copy-status"></div>
+          <div class="ai-links">
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>
+            <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude ↗</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+      </section>
+      <section id="services" class="wide">
+        <h2>SERVICES<span>ご依頼いただけるサービス</span></h2>
+        <div class="menu-grid">
+          {services.map(service => (
+            <article>
+              <div class="need">{service.need}</div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <p class="result">{service.result}</p>
+              <div class="price">
+                {service.price}
+                {service.extra && <div>{service.extra}</div>}
+              </div>
+              <a class="cta" href="#contact" data-service={service.title} aria-label={service.title + 'について相談する'}>相談する　↓</a>
+            </article>
+          ))}
+        </div>
+        <p class="estimate">表示料金は目安です。ご依頼の範囲を確認し、契約前に料金と日程をお伝えします。</p>
+        <div class="examples">
+          <h3>こんなご相談をお受けしています。</h3>
+          {consultations.map(([question,answer]) => (
+            <details>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section id="contact">
+        <h2>CONTACT<span>仕事のご相談</span></h2>
+        <div>
+          <h3>仕様が決まる前でも、ご相談いただけます。</h3>
+          <p>実現したいことや、いま判断に迷っていることをお聞かせください。平日夜・休日を中心に、オンラインで対応しています。</p>
+          <ContactForm>
+            <label class="block pt-3 text-xs font-bold" for="service-choice">ご希望のサービス
+              <select id="service-choice" class="contact-field-input mt-2 w-full border bg-white px-3 py-2 font-normal">
+                <option value="">未定・その他のご相談</option>
+                {services.map(service => <option>{service.title}</option>)}
+              </select>
+            </label>
+          </ContactForm>
+        </div>
+      </section>
+    </main>
+    <SiteFooter profile />
+  </body>
+  <script>
+    document.querySelector('#copy-profile')?.addEventListener('click', async () => {
+      const source = document.querySelector<HTMLTextAreaElement>('#ask-ai textarea')!
+      const status = document.querySelector('#copy-status')!
+      try {
+        await navigator.clipboard.writeText(source.value)
+        status.textContent = 'コピーしました。AIのチャット欄に貼り付けてください。'
+      } catch {
+        source.closest('details')!.open = true
+        source.select()
+        status.textContent = '選択した文章を手動でコピーしてください。'
+      }
+    })
+
+    const choice = document.querySelector<HTMLSelectElement>('#service-choice')
+    if (choice) {
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-service]')) {
+        link.addEventListener('click', () => {
+          choice.value = link.dataset.service ?? ''
+        })
+      }
+      // 既存の送信先とメールへのコピーで同じ相談内容を使い、入力中の本文は保持する。
+      choice.form?.addEventListener('formdata', ({ formData }) => {
+        if (choice.value) {
+          formData.set('message', `【${choice.value}】\n${formData.get('message') ?? ''}`)
+        }
+      })
+    }
+  </script>
+</html>
+<style is:global>
+  html { scroll-padding-top:24px }
+  body {
+    --paper:#fcf7ed;
+    --ink:#30251f;
+    --accent:#b9401a;
+    --line:#cfbfae;
+    background:var(--paper);
+    color:var(--ink);
+    font:16px/1.95 Arial,"Hiragino Sans",sans-serif;
+    overflow-wrap:anywhere;
+  }
+  main,footer { width:min(1140px,88%); margin:auto }
+  main nav,.actions,footer,footer nav { display:flex; align-items:center }
+  footer { justify-content:space-between; padding:23px 0 }
+  footer { border-top:1px solid var(--line); font-size:13px; flex-wrap:wrap; gap:16px }
+  main nav,footer nav,.actions { gap:28px; font-size:14px; font-weight:600; flex-wrap:wrap }
+  footer nav { font-size:12px; gap:16px }
+  small,figcaption { font:bold 12px/1.5 monospace; letter-spacing:.09em; color:var(--accent) }
+  .mono h2 span { color:#676767 }
+  a:hover { opacity:.75 }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+  .cta,#submit-button {
+    display:inline-block; background:var(--accent); color:white;
+    padding:13px 24px; border-radius:40px; font-weight:bold; font-size:14px;
+  }
+  .hero { display:grid; grid-template-columns:40% 1fr; gap:6%; padding:65px 0; align-items:center }
+  small { display:block; margin-bottom:20px }
+  h1,h3 { font-family:YuMincho,"Hiragino Mincho ProN",serif; font-weight:700 }
+  h1 { font-size:clamp(60px,8vw,120px); letter-spacing:-.04em; line-height:1.25; margin-left:-.09em }
+  .exploring { display:block; margin:0 0 28px; font:500 14px/1.75 system-ui }
+  .exploring strong { display:block; color:var(--accent); font-size:13px }
+  .exploring span { white-space:nowrap }
+  .exploring:hover strong { text-decoration:underline }
+  .role { font:italic clamp(28px,3.3vw,50px)/1.25 Georgia,serif; letter-spacing:-.05em; color:var(--accent) }
+  .lead { margin:28px 0 34px; font-size:clamp(15px,1.25vw,18px); font-weight:500 }
+  .under { border-bottom:1px solid; padding:5px 0 }
+  figure { grid-area:1/1 }
+  .hero-photo { overflow:hidden; height:clamp(400px,38vw,500px); border-radius:50% 50% 0 0; --softness:clamp(1.6px,.22vw,3px) }
+  .hero-photo img { width:100%; height:100%; object-fit:cover; transform:scale(1.05); filter:saturate(.8) blur(var(--softness)) }
+  figcaption { margin-top:12px }
+  section { display:grid; grid-template-columns:34% minmax(0,1fr); gap:3%; padding:76px 0; border-top:1px solid var(--line) }
+  h2 { font:clamp(36px,4vw,60px)/1.35 Georgia,serif; letter-spacing:-.05em }
+  h2 span { display:block; font:500 13px/2 sans-serif; letter-spacing:.04em; margin-top:6px }
+  h3 { font-size:26px; line-height:1.6; margin-bottom:13px }
+  p+p { margin-top:14px }
+  #profile img { float:right; width:96px; border-radius:50%; margin:0 0 15px 24px }
+  #contact .border-l { border:none; padding:0 }
+  #contact-form { margin-top:26px }
+  #contact .contact-field-input { border-color:var(--line); font-size:16px; border-radius:8px }
+  #contact .contact-field-input:focus { outline:2px solid var(--accent) }
+  #contact label span { color:var(--accent) }
+  #contact .contact-turnstile-row,#contact .contact-submit-row { margin:0 }
+  #submit-button { cursor:pointer }
+  #submit-button:hover { opacity:.8 }
+  .mono { --paper:white; --ink:#171717; --accent:#171717; --line:#e6e6e6; font-family:system-ui,sans-serif }
+  .mono small,.mono figcaption { display:none }
+  .mono nav,.mono .cta { font-weight:500 }
+  .mono .hero { display:flex; flex-direction:column; text-align:center; gap:48px; padding:60px 0 64px }
+  .mono h1,.mono h3 { font-family:inherit }
+  .mono h1 { font-size:clamp(58px,5.4vw,84px); font-weight:600; line-height:1.2 }
+  .mono .role { font:500 clamp(30px,4vw,56px)/1.25 system-ui; letter-spacing:-.055em; margin-top:6px }
+  .mono .lead { font-weight:400; margin:22px auto 30px; line-height:1.85 }
+  .mono .actions { justify-content:center; gap:12px }
+  .mono .actions .under { padding:12px 23px; border:1px solid #d6d6d6; border-radius:40px; font-weight:500 }
+  .mono figure { width:100% }
+  .mono .hero-photo { height:clamp(230px,32vw,420px); border-radius:26px }
+  .mono .hero-photo img { object-position:50% 32%; filter:grayscale(1) blur(var(--softness)) }
+  .mono section { display:block; max-width:820px; margin:auto }
+  .mono h2 { display:flex; align-items:baseline; gap:18px; font:550 clamp(30px,3vw,44px)/1.3 system-ui; margin-bottom:32px }
+  .mono h3 { font-size:22px }
+  .mono p { color:#444 }
+  @media(max-width:950px) {
+    .actions { gap:14px }
+  }
+  @media(max-width:760px) {
+    .hero { display:flex; align-items:stretch; flex-direction:column; padding:42px 0 26px; gap:22px }
+    small { margin-bottom:8px }
+    .lead { margin:20px 0 24px; font-size:15px; text-wrap:balance }
+    .actions,.actions .cta { font-size:13px }
+    .actions .cta { padding:11px 14px }
+     .hero-photo { height:210px; border-radius:110px 110px 0 0 }
+    figcaption { font-size:10px }
+    section { display:block; padding:40px 0 }
+    h2 { margin-bottom:24px }
+    h3,.mono h3 { font-size:20px }
+    #profile img { width:70px }
+    .mono .hero { padding:48px 0 38px; gap:38px }
+    .mono .lead { font-size:14px }
+    .mono .actions .under,.mono .actions .cta { padding:11px 12px; font-size:12px }
+    .mono .hero-photo { height:220px; border-radius:18px }
+    .mono h2 { flex-wrap:wrap; gap:8px }
+  }
+  section.wide { display:block; max-width:none }
+  .wide h2 { margin-bottom:36px }
+  .fields,.cases { display:grid; gap:36px; align-items:start }
+  .fields, .profile-more { grid-column:1/-1; margin-top:32px }
+  #profile { row-gap:0 }
+  .fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .fields h3 { margin-top:18px; font-size:clamp(17px,1.55vw,21px); text-wrap:balance }
+  .wide article p { font-size:15px }
+  .cases { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:48px }
+  @media(min-width:761px) {
+    .cases article:first-child { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:36px }
+    .cases article:first-child .credit { margin-top:0 }
+  }
+  .credit span { display:inline-block }
+  .credit span + span { border-inline-start:1px solid var(--line); margin-inline-start:.35em; padding-inline-start:.7em }
+  .credit { color:var(--accent); font-size:13px; font-weight:bold; margin:18px 0 4px }
+  .cases h3 { font-size:clamp(19px,2vw,25px); margin-bottom:8px }
+  .cases p { font-size:14px }
+  #services details { border-bottom:1px solid var(--line) }
+  #services summary { display:flex; align-items:center; gap:20px; padding:20px 0; cursor:pointer; font-weight:600 }
+  #services summary::-webkit-details-marker { display:none }
+  #services summary::after { content:'+'; margin-left:auto; font:24px Arial; color:var(--accent) }
+  #services details[open] summary::after { content:'−' }
+  #services details p { padding-bottom:22px }
+  .menu-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+  .menu-grid article { display:flex; flex-direction:column; padding:clamp(18px,2vw,30px); border:1px solid var(--line) }
+  .mono .menu-grid article { background:#f7f7f7; border:none; border-radius:22px }
+  .need { color:var(--accent); font-size:13px; font-weight:600 }
+  .menu-grid h3 { font-size:clamp(18px,1.65vw,22px); margin:8px 0 16px }
+  .menu-grid article > p:first-of-type { flex:1 }
+  .menu-grid .result { font-size:14px; font-weight:600; padding:15px 0 22px; border-top:1px solid var(--line) }
+  .price { margin-top:auto; font-size:18px; font-weight:600; line-height:1.6; min-height:3.2em }
+  .menu-grid .cta { text-align:center; margin-top:16px }
+  .estimate { margin-top:20px; font-size:14px; color:var(--accent) }
+  .examples { max-width:820px; margin:64px auto 0 }
+  @media(max-width:760px) {
+    .menu-grid { grid-template-columns:1fr }
+    .price { min-height:0 }
+  }
+  @media(max-width:760px) {
+    .examples { margin-top:42px }
+  }
+  @media(max-width:760px) {
+    .fields,.cases { grid-template-columns:1fr; gap:30px }
+    .fields article { display:grid; grid-template-columns:36px 1fr; column-gap:16px }
+    .fields svg { width:36px; grid-row:span 2 }
+    .fields article > :not(svg) { grid-column:2 }
+    .fields h3 { margin:5px 0 8px }
+  }
+  #timeline li { position:relative; border-left:1px solid var(--line); padding:0 0 32px 28px }
+  #timeline li:last-child { padding-bottom:0 }
+  #timeline li::before { content:""; position:absolute; top:7px; left:-5px; width:9px; height:9px; background:var(--accent); border-radius:50% }
+  #timeline h3 { margin:6px 0; font-size:20px }
+  #ask-ai details { margin:18px 0; font-size:14px }
+  #ask-ai summary,#copy-profile { cursor:pointer }
+  #ask-ai textarea { width:100%; border:1px solid var(--line); padding:12px }
+  .ai-links { display:flex; gap:18px; margin-top:18px; flex-wrap:wrap }
+  .ai-links a { border-bottom:1px solid var(--line) }
+  .ai-links,#copy-status { font-size:14px }
+  .guide { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:22px 0; gap:14px; text-align:center; border-top:1px solid var(--line) }
+  .guide a { color:var(--accent) }
+  .story-link { display:inline-block; margin-top:28px }
+  @media(max-width:760px) { .guide { display:flex; flex-wrap:wrap; justify-content:center; font-size:13px; gap:14px 20px } }
+  #now .story-link { margin-top:24px; font-size:14px }
+</style>

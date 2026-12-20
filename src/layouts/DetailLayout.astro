@@ -1,0 +1,58 @@
+---
+import '../styles/tailwind.css'
+import SiteHead from '../components/SiteHead.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import WorkInquiryCta from '../components/WorkInquiryCta.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import { profileName } from '../data/profile'
+import { profilePages } from '../data/navigation'
+
+interface Props {
+  intro: string
+}
+const { intro } = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '')
+const page = profilePages.find(item => item.path === path)!
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <SiteHead title={page.title + '｜' + profileName} canonicalPath={path} description={intro} />
+  </head>
+  <body id="top" class="mono">
+    <SiteHeader profile baseUrl="/" />
+    <main>
+      <div class="opening">
+        <a href="/">← {profileName} のトップへ</a>
+        <h1>{page.label}<span>{page.title}</span></h1>
+        <p>{intro}</p>
+      </div>
+      <article class="reading"><slot /></article>
+      <WorkInquiryCta />
+    </main>
+    <SiteFooter profile />
+  </body>
+</html>
+<style is:global>
+  body { --paper:#fcf7ed; --accent:#b9401a; --line:#cfbfae; background:var(--paper); color:#30251f; font:16px/2 system-ui,sans-serif }
+  body.mono { --paper:white; --accent:#171717; --line:#ddd; color:#171717 }
+  main { width:min(88%,840px); margin:auto }
+  footer { width:min(88%,1090px); margin:auto }
+  footer,footer nav { display:flex; align-items:center; gap:22px; font-size:14px }
+  footer { justify-content:space-between; padding:24px 0; border-bottom:1px solid var(--line) }
+  footer,footer nav { flex-wrap:wrap; font-size:12px }
+  footer { border-top:1px solid var(--line); margin-top:80px }
+  .opening { padding:clamp(42px,7vw,100px) 0 }
+  h1,h2 { font:600 clamp(32px,6vw,72px)/1.45 YuMincho,serif; margin:18px 0; text-wrap:balance }
+  .mono :is(h1,h2) { font-family:system-ui,sans-serif; letter-spacing:-.04em }
+  .opening h1 span { display:block; font:500 16px/2 system-ui,sans-serif; letter-spacing:.04em; margin-top:6px }
+  h2 { font-size:clamp(24px,3vw,36px); margin-bottom:30px }
+  h3 { font-size:19px; font-weight:650; margin:32px 0 8px; line-height:1.6 }
+  main a,section>.eyebrow { color:var(--accent); font-size:14px; font-weight:600 }
+  main a:hover,footer a:hover { text-decoration:underline }
+  section { scroll-margin-top:20px; padding:36px 0 64px; border-top:1px solid var(--line) }
+  .reading { overflow-wrap:anywhere }
+  .reading img { width:100%; height:auto }
+  .reading section a { display:inline-block; margin-top:20px; text-decoration:underline; text-underline-offset:5px }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+</style>

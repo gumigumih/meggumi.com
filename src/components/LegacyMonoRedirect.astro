@@ -1,0 +1,22 @@
+---
+interface Props { destination: string }
+const { destination } = Astro.props
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>移転しました｜meg+gumi</title>
+    <script define:vars={{destination}}>
+      try {
+        // 初回だけ旧リンクのデザインを引き継ぎ、選択済みのテーマは尊重する。
+        if (!localStorage.getItem('meggumi-theme')) localStorage.setItem('meggumi-theme', 'mono')
+      } catch {
+        // 保存できない場合も転送する。
+      }
+      location.replace(destination + location.search + location.hash)
+    </script>
+  </head>
+  <body><a href={destination}>新しいページを開く</a></body>
+</html>

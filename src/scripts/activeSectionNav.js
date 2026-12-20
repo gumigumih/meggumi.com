@@ -1,4 +1,4 @@
-const sectionIds = ['top', 'services', 'works', 'about-me', 'how-i-work', 'contact']
+const sectionIds = ['top', 'services', 'works', 'about-me', 'contact']
 
 const initActiveSectionNav = () => {
   if (!document.body.classList.contains('homepage')) return

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940" viewBox="0 0 1200 940" font-family="Hiragino Sans, Noto Sans JP, sans-serif" fill="#30251f"><title>meggumi.com サイト構成図</title><rect width="1200" height="940" fill="#fcf7ed"/>
+<text x="44" y="57" font-size="30" fill="#30251f" font-weight="700">meggumi.com   /   サイト構成図</text>
+<text x="866" y="54" font-size="16" fill="#ae401f" font-weight="400">Journal ⇄ Mono　同じURLで切替</text>
+<rect x="44" y="90" width="1112" height="104" rx="12" fill="#342820" stroke="#d7cabb"/>
+<text x="66" y="130" font-size="23" fill="white" font-weight="700">トップページ　/</text>
+<text x="66" y="168" font-size="16" fill="white" font-weight="400">自己紹介  →  専門領域  →  最近の活動  →  実績  →  経歴  →  仕事の進め方  →  AIへの相談準備  →  サービス・料金  →  お問い合わせ</text>
+<path d="M600 194V228 M150 228H1050 M150 228V260 M375 228V260 M600 228V260 M825 228V260 M1050 228V260 M375 421V462" fill="none" stroke="#ad8974" stroke-width="2"/>
+<rect x="45" y="260" width="210" height="161" rx="12" fill="white" stroke="#d7cabb"/>
+<text x="61" y="293" font-size="16" fill="#ae401f" font-weight="600">/profile</text>
+<text x="61" y="332" font-size="21" fill="#30251f" font-weight="700">プロフィール</text>
+<text x="61" y="369" font-size="15" fill="#30251f" font-weight="400">人柄・仕事の価値観</text>
+<text x="61" y="394" font-size="15" fill="#30251f" font-weight="400">関心のある技術・専門性</text>
+<rect x="270" y="260" width="210" height="161" rx="12" fill="white" stroke="#d7cabb"/>
+<text x="286" y="293" font-size="16" fill="#ae401f" font-weight="600">/works</text>
+<text x="286" y="332" font-size="21" fill="#30251f" font-weight="700">実績</text>
+<text x="286" y="369" font-size="15" fill="#30251f" font-weight="400">仕事での担当範囲</text>
+<text x="286" y="394" font-size="15" fill="#30251f" font-weight="400">個人開発のアプリ・道具</text>
+<rect x="495" y="260" width="210" height="161" rx="12" fill="white" stroke="#d7cabb"/>
+<text x="511" y="293" font-size="16" fill="#ae401f" font-weight="600">/timeline</text>
+<text x="511" y="332" font-size="21" fill="#30251f" font-weight="700">経歴</text>
+<text x="511" y="369" font-size="15" fill="#30251f" font-weight="400">個人サイトから独立まで</text>
+<text x="511" y="394" font-size="15" fill="#30251f" font-weight="400">転機をたどるエピソード</text>
+<rect x="720" y="260" width="210" height="161" rx="12" fill="white" stroke="#d7cabb"/>
+<text x="736" y="293" font-size="16" fill="#ae401f" font-weight="600">/approach</text>
+<text x="736" y="332" font-size="21" fill="#30251f" font-weight="700">仕事の進め方</text>
+<text x="736" y="369" font-size="15" fill="#30251f" font-weight="400">相談事例・技術の比較</text>
+<text x="736" y="394" font-size="15" fill="#30251f" font-weight="400">判断メモのサンプル</text>
+<rect x="945" y="260" width="210" height="161" rx="12" fill="white" stroke="#d7cabb"/>
+<text x="961" y="293" font-size="16" fill="#ae401f" font-weight="600">/now</text>
+<text x="961" y="332" font-size="21" fill="#30251f" font-weight="700">最近の活動・発信</text>
+<text x="961" y="369" font-size="15" fill="#30251f" font-weight="400">今の関心・発信先</text>
+<text x="961" y="394" font-size="15" fill="#30251f" font-weight="400">記事・技術実験</text>
+<rect x="44" y="462" width="1112" height="122" rx="12" fill="white" stroke="#d7cabb"/>
+<text x="65" y="496" font-size="18" fill="#ae401f" font-weight="700">実績の詳細　/works/…</text>
+<text x="65" y="532" font-size="17" fill="#30251f" font-weight="600">DHU ビジョンブック</text>
+<text x="65" y="558" font-size="15" fill="#30251f" font-weight="400">dhu-visionbook</text>
+<text x="339" y="532" font-size="17" fill="#30251f" font-weight="600">わりまる / わけたべ</text>
+<text x="339" y="558" font-size="15" fill="#30251f" font-weight="400">warimaru</text>
+<text x="613" y="532" font-size="17" fill="#30251f" font-weight="600">React電卓入力フォーム</text>
+<text x="613" y="558" font-size="15" fill="#30251f" font-weight="400">react-calculator-input-form</text>
+<text x="887" y="532" font-size="17" fill="#30251f" font-weight="600">EXIF Copy Tool</text>
+<text x="887" y="558" font-size="15" fill="#30251f" font-weight="400">exif-copy-tool</text>
+<rect x="44" y="614" width="1112" height="105" rx="12" fill="#f6e5d7" stroke="#d7cabb"/>
+<text x="65" y="649" font-size="18" fill="#ae401f" font-weight="700">仕事を相談するまでの流れ</text>
+<text x="65" y="690" font-size="20" fill="#30251f" font-weight="600">主要5ページの末尾　 →　 サービス・料金  /#services　 →　 お問い合わせ  /#contact</text>
+<text x="865" y="649" font-size="15" fill="#30251f" font-weight="400">直接お問い合わせも可能</text>
+<text x="46" y="770" font-size="16" fill="#ae401f" font-weight="600">共通フッター</text>
+<text x="280" y="770" font-size="16" fill="#30251f" font-weight="400">プライバシーポリシー  /privacy-policy　　 利用規約  /terms　　 GitHub ↗</text>
+<text x="46" y="813" font-size="16" fill="#ae401f" font-weight="600">トップの関連リンク</text>
+<text x="280" y="813" font-size="16" fill="#30251f" font-weight="400">Now  →  note・Zenn・Qiita・X・GitHub ↗　　 AIへの相談準備  →  /llms.txt ・ ChatGPT ↗ ・ Claude ↗</text>
+<text x="46" y="856" font-size="16" fill="#ae401f" font-weight="600">従来のページ</text>
+<text x="280" y="856" font-size="16" fill="#30251f" font-weight="400">/about （旧プロフィール）　　 /warimaru  →  warimaru.meggumi.com ↗</text>
+<text x="46" y="899" font-size="16" fill="#ae401f" font-weight="600">旧テーマURL</text>
+<text x="280" y="899" font-size="16" fill="#30251f" font-weight="400">/mono  →  /　　 /mono/timeline  →  /timeline</text>
+</svg>

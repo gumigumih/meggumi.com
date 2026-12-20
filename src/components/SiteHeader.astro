@@ -1,9 +1,91 @@
 ---
+import '../styles/profile-menu.css'
+import { profilePages } from '../data/navigation'
 import activeSectionNavSrc from '../scripts/activeSectionNav.js?url'
-export interface Props { baseUrl?: string }
-const { baseUrl = '' } = Astro.props as Props
-const navLinks = [['HOME','/'],['SERVICES','/#services'],['WORKS','/#works'],['ABOUT ME','/#about-me'],['HOW I WORK','/#how-i-work'],['CONTACT','/#contact']]
+export interface Props { baseUrl?: string; profile?: boolean }
+const { baseUrl = '', profile } = Astro.props as Props
+const navLinks = [['HOME','/'],['SERVICES','/#services'],['WORKS','/#works'],['ABOUT ME','/#about-me'],['CONTACT','/#contact']]
 ---
+{profile ? (
+<header class="profile-header">
+  <a class="brand" href={baseUrl + "#top"}><img src="/assets/images/logo_black.svg" alt="meg+gumi" width="160" height="34" /></a>
+  <nav aria-label="メインナビゲーション">
+    <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="profile-links" aria-label="メニューを開く">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 5h18M3 12h18M3 19h18" />
+        <path d="M5 5l14 14M19 5L5 19" />
+      </svg>
+    </button>
+    <div id="profile-links">
+      {profilePages.map(({path, label}) => (
+        <a href={path} aria-current={Astro.url.pathname.replace(/\/$/, '') === path ? 'page' : undefined}>{label}</a>
+      ))}
+      <a href={baseUrl + "#services"}>SERVICES</a>
+    </div>
+    <div id="theme-toggle" role="group" aria-label="表示テーマ" hidden>
+      <button type="button" value="journal" aria-pressed="false">Journal</button>
+      <button type="button" value="mono" aria-pressed="true">Mono</button>
+    </div>
+    <script is:inline>
+      (() => {
+        const menu = document.getElementById('profile-links')
+        const trigger = document.querySelector('.profile-header .menu-trigger')
+        function setMenu(open) {
+          trigger.setAttribute('aria-expanded', String(open))
+          trigger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く')
+        }
+        trigger.addEventListener('click', () => setMenu(trigger.getAttribute('aria-expanded') !== 'true'))
+        document.addEventListener('click', event => {
+          if (!trigger.contains(event.target)) setMenu(false)
+        })
+        document.addEventListener('focusin', event => {
+          if (!menu.contains(event.target) && event.target !== trigger) setMenu(false)
+        })
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+            setMenu(false)
+            trigger.focus()
+          }
+        })
+        window.matchMedia('(max-width:950px)').addEventListener('change', () => setMenu(false))
+
+        const toggle = document.getElementById('theme-toggle')
+        const buttons = toggle.querySelectorAll('button')
+        const storageKey = 'meggumi-theme'
+        function applyTheme(mono) {
+          document.body.classList.toggle('mono', mono)
+          document.body.classList.toggle('journal', !mono)
+          const theme = mono ? 'mono' : 'journal'
+          buttons.forEach(button => button.setAttribute('aria-pressed', String(button.value === theme)))
+        }
+        function restoreTheme() {
+          try {
+            applyTheme(localStorage.getItem(storageKey) !== 'journal')
+          } catch {
+            // 保存を許可していないブラウザでもページ内では切り替えられる。
+          }
+        }
+        restoreTheme()
+        toggle.hidden = false
+        window.addEventListener('pageshow', event => {
+          if (event.persisted) restoreTheme()
+        })
+        toggle.addEventListener('click', event => {
+          const button = event.target.closest('button')
+          if (!button) return
+          applyTheme(button.value === 'mono')
+          try {
+            localStorage.setItem(storageKey, button.value)
+          } catch {
+            // このページの表示だけを維持する。
+          }
+        })
+      })()
+    </script>
+    <a class="cta" href={baseUrl + "#contact"} aria-label="仕事を相談する"><span>仕事を</span>相談する ↗</a>
+  </nav>
+</header>
+) : (<>
 <header class="site-header sticky top-0 z-50 border-b border-[#bdc7d2] bg-white" data-component="site-header"><div class="header-inner mx-auto flex min-h-[76px] max-w-[1440px] items-stretch pl-[5.3%] max-md:min-h-16 max-md:px-6 max-md:pl-6 min-[1440px]:pl-[76px]">
 <a href={`${baseUrl}/`} class="header-logo flex w-[41.5%] items-center gap-[18px] border-r border-[#bdc7d2] px-[22px] py-[14px] max-md:w-auto max-md:border-0 max-md:px-0 max-md:py-3" aria-label="meg+gumi ホーム"><img class="header-logo-image w-40 max-md:w-[135px]" src="/assets/images/logo_black.svg" width="145" height="31" alt="meg+gumi" /><span class="header-logo-tagline font-raleway text-[9px] font-semibold leading-[1.4] tracking-[.04em] text-[#647183] max-[420px]:hidden">WEB DEVELOPMENT<br />PARTNER</span></a>
 <nav class="desktop-nav flex flex-1 items-center justify-evenly gap-4 px-5 max-md:hidden" aria-label="メインナビゲーション">{navLinks.map(([label,href])=><a class="desktop-nav-link focus-ring relative whitespace-nowrap py-2.5 font-raleway text-[11px] font-bold tracking-[.05em] hover:text-[#c82978]" data-section-nav href={`${baseUrl}${href}`} aria-current={href==='/' && Astro.url.pathname==='/'?'page':undefined}>{label}</a>)}</nav>
@@ -66,4 +148,59 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.class
 .t-icon-swap[data-state=a] .t-icon[data-icon=a],.t-icon-swap[data-state=b] .t-icon[data-icon=b]{opacity:1;filter:blur(0);transform:scale(1)}
 .t-icon-swap[data-state=a] .t-icon[data-icon=b],.t-icon-swap[data-state=b] .t-icon[data-icon=a]{opacity:0;filter:blur(var(--icon-swap-blur));transform:scale(var(--icon-swap-start-scale))}
 @media(prefers-reduced-motion:reduce){.t-dropdown,.t-icon-swap .t-icon{transition:none!important}}
+</style>
+</>)}
+<style>
+  .profile-header {
+    display:flex; align-items:center; justify-content:space-between;
+    width:min(1140px,88%); margin:auto; padding:23px 0; border-bottom:2px solid;
+    color:#30251f; font:16px/1.95 Arial,"Hiragino Sans",sans-serif;
+  }
+  .profile-header .brand { display:flex; align-items:center }
+  .profile-header img { width:clamp(115px,13vw,160px); height:auto }
+  .profile-header nav { display:flex; align-items:center; flex-wrap:nowrap; gap:clamp(10px,7vw - 64px,28px); font-size:14px; font-weight:600 }
+  .profile-header .cta { display:inline-block; padding:8px 18px; border-radius:40px; background:#b9401a; color:white; font-size:14px; font-weight:bold }
+  .profile-header a:hover { opacity:.75 }
+  .profile-header :focus-visible { outline:2px solid var(--accent,#b9401a); outline-offset:4px }
+  :global(.mono) .profile-header { border:0; padding:20px 0; color:#171717; font-family:system-ui,sans-serif }
+  :global(.mono) .profile-header nav { font-weight:500 }
+  :global(.mono) .profile-header .cta { background:#171717; font-weight:500 }
+  .profile-header .cta { white-space:nowrap }
+  @media(min-width:951px) and (max-width:1040px) { .profile-header { width:96% } .profile-header nav { gap:9px } }
+  @media(max-width:760px) {
+    .profile-header { padding:16px 0 }
+    .profile-header .cta { font-size:12px; padding:7px 11px }
+  }
+  @media(max-width:600px) {
+    .profile-header img { width:clamp(84px,26vw,115px) }
+    .profile-header nav { gap:6px }
+    .profile-header .cta { padding:7px 8px; font-size:11px }
+  }
+  .profile-header [aria-current="page"] { text-decoration:underline; text-underline-offset:6px }
+  #theme-toggle:not([hidden]) {
+    display:inline-flex; padding:3px; border:1px solid #cbbbad;
+    border-radius:99px; background:#f4ebdf; flex-shrink:0;
+  }
+  #theme-toggle button {
+    cursor:pointer; border-radius:99px; padding:0 12px; min-height:32px;
+    font:600 13px/1 system-ui,sans-serif; color:#574b43;
+  }
+  #theme-toggle button[value="journal"] { font:600 15px/1 Georgia,serif }
+  #theme-toggle button[aria-pressed="true"] { background:#b9401a; color:white }
+  #theme-toggle button[aria-pressed="false"]:hover { background:#ffffffcf }
+  :global(.mono) #theme-toggle { background:#efefef; border-color:#ccc }
+  :global(.mono) #theme-toggle button { color:#404040 }
+  :global(.mono) #theme-toggle button[aria-pressed="true"] { background:#171717; color:white }
+  @media(max-width:600px) {
+    #theme-toggle button { padding:0 7px; font-size:12px }
+    #theme-toggle button[value="journal"] { font-size:14px }
+    .profile-header .cta span { display:none }
+  }
+  @media(max-width:400px) {
+    .profile-header { width:94% }
+    .profile-header img { width:68px }
+    .profile-header nav { gap:3px }
+
+    #theme-toggle button { padding:0 5px }
+  }
 </style>

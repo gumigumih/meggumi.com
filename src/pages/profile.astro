@@ -1,0 +1,71 @@
+---
+import DetailLayout from '../layouts/DetailLayout.astro'
+import ProfileDetail from '../components/ProfileDetail.astro'
+import { profileName, introduction, expertise } from '../data/profile'
+const aboutGroup = '自己紹介'
+const expertiseGroup = '専門領域'
+---
+<DetailLayout intro={introduction}>
+  <section id="about" class="group-start">
+    <h2>{aboutGroup}</h2>
+    <img class="portrait" src="/assets/images/profile.jpg" alt="" width="96" height="96" />
+    <div class="eyebrow">Software Engineer</div>
+    <h3>{profileName}</h3>
+    <p>デジタルハリウッド大学でWeb制作、デザイン、プログラミングを学びました。キッズプレートでは、商用サービスのバックエンド開発と、Unity案件のプロジェクト管理を経験しました。</p>
+    <p>今はフリーランスとして、AIを使ったサービス開発や技術ディレクションに携わっています。</p>
+    <a href="/timeline">学生時代からの歩みを読む →</a>
+  </section>
+  <section id="person">
+    <h3>一緒に働くと</h3>
+    <p>仕事中は冷静で、淡々としているほうです。知らない分野のことでも、相談されるとつい調べたくなります。</p>
+    <h4>「こんなこと、できる？」から始める</h4>
+    <p>やりたいことがまだ漠然としているときは、実現できるかどうかを判断するために、何を確かめればいいか、一緒に整理します。お話を聞くうちに「それなら、こんなこともできますよ」と、相手の選択肢を広げられる瞬間が好きです。</p>
+    <h4>できることも、難しいことも率直に</h4>
+    <p>技術的には実現できても、運用に費用がかかりすぎたり、今のチームでは保守が難しかったりすることがあります。そんなときは理由をお伝えします。今ある機能で目的を果たせるなら、新しく作らずに済む方法も提案します。</p>
+    <h4>一緒に働く人が困らないように</h4>
+    <p>仕様や調査結果と一緒に、どんな選択肢を検討し、なぜその方法を選んだのかも書き残します。チームの人から、ドキュメントやレビューの指摘が整理されていて仕事がしやすいと言ってもらえるのが嬉しいです。</p>
+    <p class="personal-note">ちなみに、普段はかなりぽやぽやしていて、好きなものの話を始めると止まりません。</p>
+  </section>
+  {expertise.map(({id,name,text,focus,topics,tools,path}, index) => (
+    <section id={id} class:list={{ 'group-start': index === 0 }}>
+      {index === 0 && <h2>{expertiseGroup}</h2>}
+      <h3>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d={path} /></svg>
+        {name}
+      </h3>
+      <p>{text}</p>
+      <ul aria-label="関連する技術・業務">
+        {tools.split('・').map(tool => <li>{tool}</li>)}
+      </ul>
+      <div class="examples">
+        <ProfileDetail {focus} {topics} nested />
+      </div>
+    </section>
+  ))}
+</DetailLayout>
+<style>
+  section { padding:36px 0 48px }
+  .reading img.portrait { float:right; width:clamp(68px,9vw,104px); margin:0 0 12px 16px; border-radius:50% }
+  .eyebrow { display:flex; align-items:center; gap:12px; font:600 12px/2 system-ui; letter-spacing:.08em; text-transform:uppercase }
+  .group-start { border-top:0; padding-top:0 }
+  section + .group-start { margin-top:28px }
+  h2 { margin:0 0 32px; padding-bottom:16px; border-bottom:2px solid var(--accent); font-size:clamp(28px,3vw,38px) }
+  h3 { display:flex; align-items:center; gap:12px; margin:0 0 16px; font-size:clamp(20px,2vw,26px); line-break:strict }
+  h3 svg { flex:none; color:var(--accent) }
+  .eyebrow + h3 { margin-top:8px }
+  h4 { font-size:18px; font-weight:650; margin:28px 0 8px; line-height:1.6 }
+  section :global(p) { line-height:1.9; max-width:42em; text-wrap:pretty }
+  p+p { margin-top:14px }
+  .personal-note { margin-top:28px }
+  ul { display:flex; gap:7px; flex-wrap:wrap; margin:20px 0 }
+  li { font:500 13px/1.6 system-ui; border:1px solid var(--line); padding:4px 10px; border-radius:16px }
+  .examples {
+    background:color-mix(in srgb,var(--accent) 4%,transparent);
+    border-radius:12px;
+    padding:clamp(16px,3vw,24px);
+  }
+
+  @media(max-width:540px) {
+    section { padding:26px 0 36px }
+  }
+</style>

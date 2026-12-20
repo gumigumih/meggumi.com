@@ -1,0 +1,36 @@
+---
+const picks = [
+  { name: 'React電卓入力フォーム', image: 'react-calculator-input-form/ogp.jpg',
+    articles: [['note', 'https://note.com/gumigumih/n/n5096c1bce553']] },
+  { name: '割り勘アプリ「わりまる / わけたべ」', image: 'warimaru/ogp.png',
+    articles: [
+      ['note', 'https://note.com/gumigumih/n/n8736a45fcd1e'],
+      ['Zenn', 'https://zenn.dev/gumigumih/articles/20250602_warikan-app'],
+      ['Qiita', 'https://qiita.com/gumigumih/items/0f201d72decb957a6586'],
+    ] },
+]
+---
+<div class="picks">
+    {picks.map(({name, image, articles}) => (
+      <div class="pick">
+        <img src={'/assets/images/' + image} alt="" loading="lazy" />
+        <div>
+          <strong>{name}</strong>
+          <div class="media">{articles.map(([media, url]) =>
+            <a href={url} aria-label={name + 'の記事を' + media + 'で読む'}>{media} ↗</a>)}</div>
+        </div>
+      </div>
+    ))}
+</div>
+<style>
+  .pick { display:grid; grid-template-columns:26% 1fr; gap:5%; align-items:center; padding:20px 0; border-top:1px solid var(--line) }
+  .pick img { width:100%; aspect-ratio:1.91; object-fit:cover; border:1px solid var(--line); border-radius:7px }
+  strong { display:block; font-size:clamp(15px,1.45vw,19px); line-height:1.55 }
+  .media { display:flex; flex-wrap:wrap; gap:0 18px; margin-top:5px }
+  .media a { color:var(--accent); font-size:14px; font-weight:600; padding:4px 0 }
+  .media a:hover { text-decoration:underline }
+  @media(max-width:520px) {
+    .pick { grid-template-columns:28% 1fr; align-items:start }
+    .media { gap:0 12px }
+  }
+</style>

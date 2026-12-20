@@ -1,0 +1,59 @@
+---
+interface Props { kind: 'chat' | 'support' | 'accounts' | 'studio' | 'stream' }
+const { kind } = Astro.props
+---
+<svg viewBox="0 0 480 220" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  {kind === 'chat' && <>
+    {Array.from({length: 10}, (_, i) => <ellipse cx="240" cy="110" rx={92+i*20} ry={45+i*10} opacity=".14" transform="rotate(-15 240 110)" />)}
+    <path d="M160 48h128q14 0 14 14v50q0 14-14 14h-90l-24 19v-19h-14q-14 0-14-14V62q0-14 14-14Z" fill="var(--paper)"/>
+    <path d="M171 76h103m-103 20h53"/>
+    <path d="M247 99h77q14 0 14 14v33q0 14-14 14h-9v17l-23-17h-45q-14 0-14-14v-33q0-14 14-14Z" fill="currentColor"/>
+    {[266,286,306].map(cx => <circle cx={cx} cy="130" r="4" fill="var(--paper)"/>)}
+  </>}
+  {kind === 'support' && <>
+    {[169,311].map(cx => <>
+      {[76,91,106,121].map(r => <circle cx={cx} cy="110" r={r} opacity=".13"/>)}
+      <circle cx={cx} cy="110" r="58" fill="var(--paper)"/>
+      <circle cx={cx} cy="96" r="18" fill="currentColor"/>
+      <path d={`M${cx-32} 143a34 29 0 0 1 64 0Z`} fill="currentColor"/>
+    </>)}
+    <path d="M218 58h44q8 0 8 8v20q0 8-8 8h-14l-8 9-8-9h-14q-8 0-8-8V66q0-8 8-8Z" fill="currentColor"/>
+    {[228,240,252].map(cx => <circle cx={cx} cy="76" r="2" fill="var(--paper)"/>)}
+  </>}
+  {kind === 'accounts' && <>
+    {Array.from({ length: 12 }, (_, i) => (
+      <circle cx={240} cy="110" r={45+i*15} opacity=".13" />
+    ))}
+    <g transform="rotate(-10 240 110)">
+      <rect x="136" y="46" width="196" height="126" rx="13" fill="var(--paper)" />
+      <circle cx="187" cy="95" r="16" fill="currentColor" />
+      <path d="M157 143a30 30 0 0 1 60 0Z" fill="currentColor" />
+      <path d="M232 80h78m-78 15h51" />
+      <rect x="252" y="115" width="106" height="66" rx="9" fill="currentColor" />
+      <path d="M253 134h104m-92 29h29" stroke="var(--paper)" stroke-width="6" />
+    </g>
+  </>}
+  {kind === 'studio' && <>
+    <path d="M0 0l184 80v60L0 220M480 0L296 80v60l184 80M0 172h480M0 48h480" opacity=".25"/>
+    <rect x="124" y="37" width="232" height="146" rx="8" fill="var(--paper)" />
+    <path d="M140 73V53h24m152 0h24v20M140 147v20h24m152 0h24v-20"/>
+    <circle cx="240" cy="96" r="32" />
+    <path d="M190 160q50-58 100 0M208 96h64m-32-32v64"/>
+    <ellipse cx="240" cy="96" rx="16" ry="32"/>
+    {[[208,96],[272,96],[240,64],[240,128],[190,160],[290,160],[325,68]].map(([cx,cy]) =>
+      <circle cx={cx} cy={cy} r="4" fill="currentColor" />)}
+  </>}
+  {kind === 'stream' && <>
+    {Array.from({length: 81}, (_, i) => {
+      const h = 4 + Math.sin(i * .21) ** 2 * (23 + 49 * Math.cos(i * 2) ** 2)
+      return <path d={`M${i*6} ${110-h}v${2*h}`} stroke-width="3" opacity=".55" />
+    })}
+    <circle cx="240" cy="110" r="64" fill="var(--paper)" />
+    <circle cx="240" cy="110" r="50" fill="currentColor" />
+    <path d="M227 88v44l36-22Z" fill="var(--paper)" />
+  </>}
+</svg>
+<style>
+  svg { width:100%; color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,var(--paper)) }
+  :global(.mono) svg { border-radius:18px }
+</style>

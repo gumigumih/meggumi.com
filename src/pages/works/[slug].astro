@@ -1,0 +1,12 @@
+---
+import { projects } from '../../data/profile'
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'dhu-visionbook' }, props: { anchor: 'dhu' } },
+    ...projects.map(({ slug }) => ({ params: { slug }, props: { anchor: slug } })),
+  ]
+}
+
+return Astro.redirect('/works#' + Astro.props.anchor, 301)
+---

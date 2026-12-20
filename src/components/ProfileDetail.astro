@@ -1,0 +1,24 @@
+---
+interface Props {
+  nested?: boolean
+  focus: string
+  topics: ReadonlyArray<readonly string[]>
+  tools?: string
+}
+const { focus, topics, tools, nested } = Astro.props
+const Heading = nested ? 'h4' : 'h3'
+const Topic = nested ? 'h5' : 'h4'
+---
+<Heading>{focus}</Heading>
+{topics.map(([title, text]) => (
+  <div>
+    <Topic class="topic">{title}</Topic>
+    <p>{text}</p>
+  </div>
+))}
+{tools && <p class="tools">{tools}</p>}
+<style>
+  h4:not(.topic) { font-size:19px; font-weight:650; line-height:1.6 }
+  .topic { font-weight:650; margin:24px 0 6px }
+  .tools { margin-top:24px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; color:var(--accent) }
+</style>
