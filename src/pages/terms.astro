@@ -15,7 +15,7 @@ import SubpageStyles from '../components/SubpageStyles.astro'
     canonicalPath="/terms"
   />
 </head>
-<body class="mono subpage bg-white font-sans text-[#162235]">
+<body id="top" class="mono subpage bg-white font-sans text-[#162235]">
   <SubpageStyles />
   <SiteHeader profile baseUrl="/" />
   <main class="page-main pb-16 pt-24 max-md:pb-10">
@@ -80,6 +80,6 @@ import SubpageStyles from '../components/SubpageStyles.astro'
     </section>
   </main>
   <WorkInquiryCta />
-  <SiteFooter />
+  <SiteFooter profile />
 </body>
 </html>

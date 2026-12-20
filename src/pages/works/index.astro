@@ -1,4 +1,5 @@
 ---
+import CareerTimeline from '../../components/CareerTimeline.astro'
 import DetailLayout from '../../layouts/DetailLayout.astro'
 import { work, projects } from '../../data/profile'
 
@@ -21,29 +22,6 @@ const entries = orderedWork.map(item => {
   }
 })
 
-const career = [
-  {
-    id: 'freelance',
-    periods: ['2024年12月〜現在'],
-    name: 'フリーランス',
-    role: 'ソフトウェアエンジニア・テクニカルPM',
-    summary: '生成AIを活用したプロダクト開発に参画し、技術選定から設計・実装・運用まで、サービスの立ち上げと改善を担う。',
-  },
-  {
-    id: 'kidsplate',
-    periods: ['2018年10月〜2025年3月'],
-    name: '株式会社キッズプレート',
-    role: 'ソフトウェアエンジニア・テクニカルディレクター',
-    summary: 'VTuber黎明期の番組制作から、Webサービスの基盤開発、自治体向けアプリのプロジェクト管理まで、技術と事業の両面からプロダクト開発を経験。',
-  },
-  {
-    id: 'student',
-    periods: ['2014年5月〜2017年3月'],
-    name: '学生時代',
-    role: 'フロントエンド・バックエンドエンジニア',
-    summary: '大学でデザインとプログラミングを学びながら、Web制作会社と事業会社でアルバイトとして実務を経験。Webサイト制作から既存サービスの新機能開発まで、エンジニアとしての基礎を築く。',
-  },
-]
 const careerGroup = '経歴'
 const workGroup = '主なプロジェクト'
 const personalGroup = '個人開発'
@@ -51,14 +29,7 @@ const personalGroup = '個人開発'
 <DetailLayout intro="これまでの経歴と、各プロジェクトで担当した仕事を紹介します。">
   <section id="career">
     <h2>{careerGroup}</h2>
-    {career.map(({id, name, periods, role, summary}) => (
-      <div id={id} class="entry">
-        <h3>{name}</h3>
-        <div class="periods">{periods.map(period => <div>{period}</div>)}</div>
-        <div class="meta">{role}</div>
-        <p>{summary}</p>
-      </div>
-    ))}
+    <CareerTimeline detailed />
   </section>
   <section id="projects">
     <h2>{workGroup}</h2>
@@ -101,16 +72,12 @@ const personalGroup = '個人開発'
   </section>
 </DetailLayout>
 <style>
-  section { border:0; padding:0 0 64px }
-  h2 { margin:0 0 32px; padding-bottom:16px; border-bottom:2px solid var(--accent); font-size:clamp(26px,3vw,38px) }
-  h3 { font-size:clamp(19px,2vw,24px); line-break:strict }
   .entry, h3 { scroll-margin-top:24px }
   .entry + .entry { margin-top:26px; padding-top:26px; border-top:1px solid var(--line) }
-  .periods { margin-top:6px; font-size:14px; line-height:1.8; font-variant-numeric:tabular-nums }
   .entry h3 { margin:0; text-wrap:pretty }
-  .meta { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; color:var(--accent); font-size:13px; font-weight:600 }
+  .meta { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; color:var(--accent); font-size:15px; font-weight:600 }
   .meta span + span { padding-left:12px; border-left:1px solid var(--line) }
-  .entry p { margin:10px 0 0; font-size:15px; line-height:1.9 }
+  .entry p { margin:10px 0 0; line-height:1.9 }
   section .entry a { margin-top:10px }
   .project { display:grid; grid-template-columns:28% 1fr; align-items:start; gap:5% }
   .project img { border-radius:8px; aspect-ratio:1.91; object-fit:cover }

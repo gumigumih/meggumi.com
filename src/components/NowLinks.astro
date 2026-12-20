@@ -30,7 +30,7 @@ const channels = [
     display:grid; grid-template-columns:22px 100px 1fr auto; align-items:center;
     grid-template-areas:"logo name description arrow";
     gap:16px; margin:0; padding:18px 6px; color:inherit; text-decoration:none;
-    font:400 14px/1.6 system-ui,sans-serif;
+    font:400 16px/1.6 var(--jp-sans);
   }
   svg { grid-area:logo }
   strong { grid-area:name; font-size:18px; letter-spacing:-.025em }
@@ -42,6 +42,6 @@ const channels = [
       grid-template-areas:"logo name arrow" "logo description arrow";
       gap:1px 14px; padding:13px 4px;
     }
-    .description { font-size:13px }
+    .description { font-size:15px }
   }
 </style>

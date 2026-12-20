@@ -1,3 +1,19 @@
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+
+@import '@fontsource-variable/noto-sans-jp/wght.css';
+@import '@fontsource/shippori-mincho/700.css';
+
+:root {
+  --body-size:clamp(17px, 1.45vw, 18px);
+  --support-size:clamp(16px, 1.4vw, 17px);
+  --jp-sans: 'Noto Sans JP Variable', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --jp-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', YuMincho, serif;
+  --english-sans: 'Space Grotesk Variable', system-ui, sans-serif;
+  --english-serif: 'Fraunces Variable', Georgia, serif;
+}
+
   #profile-links { display:flex; gap:inherit; align-items:center }
   .profile-header .menu-trigger { display:none }
   @media(max-width:950px) {
@@ -12,15 +28,16 @@
       border:1px solid var(--line,#cfbfae); border-radius:0 0 16px 16px; box-shadow:0 12px 24px #30251f18;
     }
     .mono #profile-links { background:white }
-    #profile-links a { padding:10px 0; display:flex; justify-content:space-between }
+    #profile-links a { font-size:15px; padding:10px 0; display:flex; justify-content:space-between }
     #profile-links a + a { border-top:1px solid var(--line,#ddd) }
     #profile-links a::after { content:'→' }
   }
   @media(max-width:360px) { .profile-header .menu-trigger { width:32px } }
 
   #profile-links a, .guide a {
+    font-family:var(--english-sans);
     text-transform:uppercase;
-    font-size:12px;
+    font-size:clamp(13px, 1.15vw, 14px);
     letter-spacing:.08em;
     white-space:nowrap;
   }

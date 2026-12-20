@@ -4,7 +4,7 @@ import { profilePages } from '../data/navigation'
 import activeSectionNavSrc from '../scripts/activeSectionNav.js?url'
 export interface Props { baseUrl?: string; profile?: boolean }
 const { baseUrl = '', profile } = Astro.props as Props
-const navLinks = [['HOME','/'],['SERVICES','/#services'],['WORKS','/#works'],['ABOUT ME','/#about-me'],['CONTACT','/#contact']]
+const navLinks = [['HOME','/'],['WORK WITH ME','/#services'],['WORKS','/#works'],['ABOUT ME','/#about-me'],['CONTACT','/#contact']]
 ---
 {profile ? (
 <header class="profile-header">
@@ -20,7 +20,7 @@ const navLinks = [['HOME','/'],['SERVICES','/#services'],['WORKS','/#works'],['A
       {profilePages.map(({path, label}) => (
         <a href={path} aria-current={Astro.url.pathname.replace(/\/$/, '') === path ? 'page' : undefined}>{label}</a>
       ))}
-      <a href={baseUrl + "#services"}>SERVICES</a>
+      <a href={baseUrl + "#services"}>WORK WITH ME</a>
     </div>
     <div id="theme-toggle" role="group" aria-label="表示テーマ" hidden>
       <button type="button" value="journal" aria-pressed="false">Journal</button>
@@ -82,7 +82,7 @@ const navLinks = [['HOME','/'],['SERVICES','/#services'],['WORKS','/#works'],['A
         })
       })()
     </script>
-    <a class="cta" href={baseUrl + "#contact"} aria-label="仕事を相談する"><span>仕事を</span>相談する ↗</a>
+    <a class="cta" href={baseUrl + "#contact"} aria-label="仕事を相談する"><span>仕事を</span>相談する {baseUrl ? '↗' : '↓'}</a>
   </nav>
 </header>
 ) : (<>
@@ -154,7 +154,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.class
   .profile-header {
     display:flex; align-items:center; justify-content:space-between;
     width:min(1140px,88%); margin:auto; padding:23px 0; border-bottom:2px solid;
-    color:#30251f; font:16px/1.95 Arial,"Hiragino Sans",sans-serif;
+    color:#30251f; font:16px/1.95 var(--jp-sans);
   }
   .profile-header .brand { display:flex; align-items:center }
   .profile-header img { width:clamp(115px,13vw,160px); height:auto }
@@ -162,7 +162,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.class
   .profile-header .cta { display:inline-block; padding:8px 18px; border-radius:40px; background:#b9401a; color:white; font-size:14px; font-weight:bold }
   .profile-header a:hover { opacity:.75 }
   .profile-header :focus-visible { outline:2px solid var(--accent,#b9401a); outline-offset:4px }
-  :global(.mono) .profile-header { border:0; padding:20px 0; color:#171717; font-family:system-ui,sans-serif }
+  :global(.mono) .profile-header { border:0; padding:20px 0; color:#171717; font-family:var(--jp-sans) }
   :global(.mono) .profile-header nav { font-weight:500 }
   :global(.mono) .profile-header .cta { background:#171717; font-weight:500 }
   .profile-header .cta { white-space:nowrap }

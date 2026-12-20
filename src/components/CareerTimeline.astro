@@ -1,0 +1,61 @@
+---
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props
+
+const career = [
+  {
+    id: 'freelance',
+    start: '2024-12',
+    end: null,
+    short: '生成AIを活用したプロダクト開発に参画。技術選定から設計・実装・運用まで、サービスの立ち上げと改善を担う。',
+    name: 'フリーランス',
+    role: 'ソフトウェアエンジニア・テクニカルPM',
+    summary: '生成AIを活用したプロダクト開発に参画し、技術選定から設計・実装・運用まで、サービスの立ち上げと改善を担う。',
+  },
+  {
+    id: 'kidsplate',
+    start: '2018-10',
+    end: '2025-03',
+    short: 'VTuber黎明期の番組制作から、Webサービスの基盤開発、自治体向けアプリのプロジェクト管理まで幅広く経験。',
+    name: '株式会社キッズプレート',
+    role: 'ソフトウェアエンジニア・テクニカルディレクター',
+    summary: 'VTuber黎明期の番組制作から、Webサービスの基盤開発、自治体向けアプリのプロジェクト管理まで、技術と事業の両面からプロダクト開発を経験。',
+  },
+  {
+    id: 'student',
+    start: '2014-05',
+    end: '2017-03',
+    short: '大学でデザインとプログラミングを学びながら、Web制作会社と事業会社で実務を経験。',
+    name: '学生時代',
+    role: 'フロントエンド・バックエンドエンジニア',
+    summary: '大学でデザインとプログラミングを学びながら、Web制作会社と事業会社でアルバイトとして実務を経験。Webサイト制作から既存サービスの新機能開発まで、エンジニアとしての基礎を築く。',
+  },
+]
+---
+<ol class="career">
+  {career.map(({id, start, end, name, role, short, summary}) => (
+    <li id={detailed ? id : undefined}>
+      <div class="period">
+        <time datetime={start}>{start.replace('-', '.')}</time> — {end ? <time datetime={end}>{end.replace('-', '.')}</time> : 'Present'}
+      </div>
+      <div>
+        <h3>{name}</h3>
+        <p class="position">{role}</p>
+        <p>{detailed ? summary : short}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  .career li { scroll-margin-top:24px; display:grid; grid-template-columns:30% minmax(0,1fr); gap:4%; padding:32px 0; border-top:1px solid var(--line) }
+  .career li:last-child { padding-bottom:0 }
+  .career .period { color:var(--accent); font:600 16px/2 var(--english-sans); font-variant-numeric:tabular-nums }
+  .career h3 { margin:0 0 4px; font-weight:700; line-height:1.6; font-size:clamp(20px,2vw,25px) }
+  .career p { max-width:42em; line-height:1.95; font-size:var(--support-size); margin:0 }
+  .career .position { font-size:16px; font-weight:600; margin-bottom:12px; color:var(--accent) }
+  @media(max-width:760px) {
+    .career li { grid-template-columns:1fr; gap:8px; padding:24px 0 }
+    .career .period { font-size:16px }
+  }
+  :global(.mono) .career h3 { letter-spacing:-.015em }
+</style>
